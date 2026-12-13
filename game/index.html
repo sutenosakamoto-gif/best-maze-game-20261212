@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — The Cartographer's Descent</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0e17; height: 100%; overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif; color: #e8ddc0; }
+  #wrap { position: relative; width: 100vw; height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+    background: radial-gradient(1200px 700px at 50% 40%, #16203a 0%, #0b0e17 70%); }
+  #stage { position: relative; width: min(1280px, 100vw); aspect-ratio: 16 / 9;
+    box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 1px #2c3a5e; border-radius: 10px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(6, 9, 18, 0.72); backdrop-filter: blur(2px); z-index: 5; }
+  .overlay.hidden { display: none; }
+  .overlay h1 { font-size: 54px; margin: 0 0 4px; letter-spacing: 3px; color: #f4c95d;
+    text-shadow: 0 0 26px rgba(244,201,93,.45), 0 3px 0 #6b4d12; font-variant: small-caps; }
+  .overlay h2 { font-size: 34px; margin: 0 0 8px; color: #f4c95d; font-variant: small-caps; letter-spacing: 2px; }
+  .overlay p { margin: 4px 0; font-size: 17px; color: #cfc4a4; max-width: 720px; line-height: 1.45; }
+  .overlay .keys { font-size: 15px; color: #9fb2d8; }
+  .btnrow { display: flex; gap: 14px; margin-top: 18px; }
+  button { font-family: inherit; font-size: 18px; padding: 10px 26px; cursor: pointer;
+    color: #1a1405; background: linear-gradient(#ffd97a, #e0a83c); border: 1px solid #8a6414;
+    border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  button:hover { filter: brightness(1.08); }
+  button.ghost { background: transparent; color: #e8ddc0; border-color: #54679a; }
+  button.sel { outline: 3px solid #fff2cf; }
+  #toast { position: absolute; left: 50%; top: 64px; transform: translateX(-50%);
+    background: rgba(10,14,26,.88); border: 1px solid #54679a; border-radius: 8px;
+    padding: 8px 18px; font-size: 17px; color: #ffe9b0; z-index: 4; opacity: 0;
+    transition: opacity .25s; pointer-events: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="toast"></div>
+
+    <div id="title" class="overlay">
+      <h1>Lantern Labyrinth</h1>
+      <p><i>The Cartographer's Descent</i></p>
+      <p>Five drowned vaults lie beneath the old lighthouse. Your lantern is the only
+         light, your map fills in as you walk, and every vault hides a brass key,
+         a locked gate, and the way down. Chart them all — quickly, and in few steps.</p>
+      <div class="btnrow" id="diffrow">
+        <button data-diff="0">Apprentice</button>
+        <button data-diff="1" class="sel">Cartographer</button>
+        <button data-diff="2">Lantern-Keeper</button>
+      </div>
+      <div class="btnrow"><button id="startbtn">Begin the Descent</button></div>
+      <p class="keys">WASD / arrows — walk &nbsp;·&nbsp; click a corridor — pathfind there &nbsp;·&nbsp;
+         Shift — hurry &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute &nbsp;·&nbsp; R — restart vault</p>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <h2>Paused</h2>
+      <p>The lantern waits. The wisps, less so.</p>
+      <div class="btnrow">
+        <button id="resumebtn">Resume</button>
+        <button id="quitbtn" class="ghost">Abandon Run</button>
+      </div>
+    </div>
+
+    <div id="leveldone" class="overlay hidden">
+      <h2 id="leveldone-title">Vault Charted</h2>
+      <p id="leveldone-stats"></p>
+      <div class="btnrow"><button id="nextbtn">Descend Further</button></div>
+    </div>
+
+    <div id="gameover" class="overlay hidden">
+      <h2 id="gameover-title">The Descent Complete</h2>
+      <p id="gameover-stats"></p>
+      <div class="btnrow"><button id="againbtn">Chart It Again</button></div>
+    </div>
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/maze.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
